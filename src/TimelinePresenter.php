@@ -11,12 +11,15 @@ use ModernTimeline\SlidePresenter\SlidePresenter;
 use ModernTimeline\SlidePresenter\TemplateSlidePresenter;
 use SMW\MediaWiki\Outputs;
 use MediaWiki\Html\Html;
+use MediaWiki\Parser\Parser;
 
 class TimelinePresenter implements ResultPresenter {
 
 	private string $id;
 
-	public function __construct() {
+	public function __construct(
+		private ?Parser $pageParser
+	) {
 		$this->id = $this->newTimelineId();
 	}
 
@@ -58,7 +61,7 @@ class TimelinePresenter implements ResultPresenter {
 			return new SimpleSlidePresenter( $result->getProcessingResult()->getParameterArray() );
 		}
 
-		return new TemplateSlidePresenter( $templateName );
+		return new TemplateSlidePresenter( $templateName, $this->pageParser );
 	}
 
 	private function createJs( string $json ): string {

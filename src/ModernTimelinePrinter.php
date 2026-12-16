@@ -9,10 +9,12 @@ use ModernTimeline\ResultFacade\ResultSimplifier;
 use ModernTimeline\ResultFacade\ResultFormatRegistry;
 use ModernTimeline\ResultFacade\SimpleQueryResult;
 use ModernTimeline\ResultFacade\SubjectCollection;
+use MediaWiki\Parser\Parser;
 use ParamProcessor\Param;
 use ParamProcessor\ProcessedParam;
 use ParamProcessor\ProcessingResult;
 use SMW\Parser\RecursiveTextProcessor;
+use SMW\Query\QueryContext;
 use SMW\Query\QueryResult;
 use SMW\Query\ResultPrinter;
 use SMW\Query\Query;
@@ -20,6 +22,8 @@ use SMW\Query\Query;
 class ModernTimelinePrinter implements ResultPrinter {
 
 	private ResultFormat $format;
+	private bool $queryIsInline = false;
+	private ?Parser $queryParser = null;
 
 	public function __construct() {
 		$registry = new ResultFormatRegistry();
@@ -29,11 +33,28 @@ class ModernTimelinePrinter implements ResultPrinter {
 			->andMessageKey( 'modern-timeline-format-name' )
 			->andParameterDefinitions( TimelineOptions::getTimelineParameterDefinitions() )
 			->andPresenterBuilder( function() {
-				return new TimelinePresenter();
+				return new TimelinePresenter( $this->getPageParser() );
 			} )
 			->register();
 
 		$this->format = $registry->getFormatByName( 'moderntimeline' );
+	}
+
+	private function getPageParser(): ?Parser {
+		// On special pages, such as Special:Ask, the query can come from the request.
+		if ( $this->queryIsInline && $this->queryParser !== null && $this->isRenderingPage( $this->queryParser ) ) {
+			return $this->queryParser;
+		}
+
+		return null;
+	}
+
+	private function isRenderingPage( Parser $parser ): bool {
+		// A parser that never parsed has no options. Parsoid and Parser::preprocess() run it in another output type,
+		// which leaves extension tags unparsed, and once a parse is over, its output holds the text.
+		return $parser->getOptions() !== null
+			&& $parser->getOutputType() === Parser::OT_HTML
+			&& !$parser->getOutput()->hasText();
 	}
 
 	public function getName(): string {
@@ -100,6 +121,7 @@ class ModernTimelinePrinter implements ResultPrinter {
 	}
 
 	public function setContext( int $context ): void {
+		$this->queryIsInline = $context !== QueryContext::SPECIAL_PAGE;
 	}
 
 	public function isExportFormat(): bool {
@@ -119,5 +141,6 @@ class ModernTimelinePrinter implements ResultPrinter {
 	}
 
 	public function setRecursiveTextProcessor( RecursiveTextProcessor $recursiveTextProcessor ): void {
+		$this->queryParser = $recursiveTextProcessor->getParser();
 	}
 }
