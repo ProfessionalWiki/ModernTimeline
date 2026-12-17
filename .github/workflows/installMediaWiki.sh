@@ -50,6 +50,12 @@ $wgShowExceptionDetails = true;
 $wgShowDBErrorBacktrace = true;
 EOT
 
+# MediaWiki 1.47 parses with Parsoid by default, which Semantic MediaWiki does not
+# support yet: https://github.com/SemanticMediaWiki/SemanticMediaWiki/issues/7205
+cat <<'EOT' >> LocalSettings.php
+$wgUseParsoidParser = false;
+EOT
+
 cat <<EOT >> LocalSettings.php
 wfLoadExtension( 'SemanticMediaWiki' );
 wfLoadExtension( "$EXTENSION_NAME" );

@@ -37,6 +37,12 @@ jobs:
             db_image: 'mariadb:12.0'
             smw: 'dev-master'
             experimental: true
+          - mw: 'REL1_47'
+            php: '8.5'
+            db: 'mysql'
+            db_image: 'mariadb:12.3'
+            smw: 'dev-master'
+            experimental: true
           - mw: 'master'
             php: '8.5'
             db: 'mysql'
