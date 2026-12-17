@@ -19,8 +19,8 @@ Example timeline
 ## Platform requirements
 
 * PHP 8.1 or later
-* MediaWiki 1.43 or later (tested up to MediaWiki 1.45)
-* Semantic MediaWiki 7.0 or later (tested up to SMW 7.0)
+* MediaWiki 1.43 or later (tested up to MediaWiki 1.47)
+* Semantic MediaWiki 7.0 or later (tested up to SMW 7.4)
 
 See the [release notes](#release-notes) for more information on the different versions of Modern Timeline.
 
@@ -169,6 +169,13 @@ have a look at the contribution guideline.
 [GNU General Public License v2.0 or later (GPL-2.0-or-later)](/COPYING).
 
 ## Release notes
+
+### Version 4.0.1
+
+Released on December 17th, 2026.
+
+* Fixed a server error in VisualEditor and on Special:Ask for timelines that use the `template` parameter
+* Translation updates from https://translatewiki.net
 
 ### Version 4.0.0
 
