@@ -6,28 +6,61 @@ namespace ModernTimeline\SlidePresenter;
 
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\Parser;
+use MediaWiki\Parser\ParserOptions;
 use ModernTimeline\ResultFacade\PropertyValueCollection;
 use ModernTimeline\ResultFacade\Subject;
 use SMW\DataItems\DataItem;
 use SMW\DataValueFactory;
+use SMW\MediaWiki\Outputs;
 
 class TemplateSlidePresenter implements SlidePresenter {
 
+	private ?Parser $ownParser = null;
+
 	public function __construct(
-		private string $templateName
+		private string $templateName,
+		private ?Parser $pageParser
 	) {
 	}
 
 	public function getText( Subject $subject ): string {
-		$parser = $this->getParser();
+		if ( $this->pageParser !== null ) {
+			return $this->pageParser->recursiveTagParseFully( $this->getTemplateText( $subject ) );
+		}
 
-		return $parser->recursiveTagParseFully(
-			( new TemplateSlidePresenter( $this->templateName ) )->getTemplateText( $subject )
-		);
+		return $this->renderWithOwnParser( $this->getTemplateText( $subject ) );
 	}
 
-	private function getParser(): Parser {
-		return MediaWikiServices::getInstance()->getParser();
+	private function renderWithOwnParser( string $wikitext ): string {
+		$parser = $this->getOwnParser();
+		$html = $parser->recursiveTagParseFully( $wikitext );
+
+		// Semantic MediaWiki adds what it collects, such as modules, to the page, and its annotation parser can move
+		// what it collected so far into the output of this parser.
+		Outputs::requireFromParserOutput( $parser->getOutput() );
+
+		foreach ( $parser->getOutput()->getModuleStyles() as $style ) {
+			Outputs::requireStyle( $style );
+		}
+
+		return $html;
+	}
+
+	private function getOwnParser(): Parser {
+		$this->ownParser ??= $this->newOwnParser();
+
+		return $this->ownParser;
+	}
+
+	private function newOwnParser(): Parser {
+		$options = ParserOptions::newFromAnon();
+		// Anyone can write the query on Special:Ask, and with it the template name.
+		$options->setAllowUnsafeRawHtml( false );
+
+		$parser = MediaWikiServices::getInstance()->getParserFactory()->create();
+		$parser->startExternalParse( null, $options, Parser::OT_HTML );
+
+		return $parser;
 	}
 
 	public function getTemplateText( Subject $subject ): string {

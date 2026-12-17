@@ -23,7 +23,7 @@ class TemplateSlidePresenterTest extends TestCase {
 	public function testTemplate() {
 		$this->assertSame(
 			'{{TemplateName|title=Some Page|Has date=2 August 2019 16:07:42|End date=5 August 2019 17:39:23}}',
-			( new TemplateSlidePresenter( 'TemplateName' ) )->getTemplateText( $this->newSinglePageWithStartAndEndDate() )
+			( new TemplateSlidePresenter( 'TemplateName', null ) )->getTemplateText( $this->newSinglePageWithStartAndEndDate() )
 		);
 	}
 
