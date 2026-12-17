@@ -1,0 +1,22 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"modern-timeline-desc": "Semantic MediaWiki کیتے جدید ٹائم لائن بصری پیشکش ݙیندا ہے۔",
+	"modern-timeline-param-width": "% وچ ٹائم لائن چوڑائی۔ px، em تے ex وچ وی مقرر تھی سڳدی ہے",
+	"modern-timeline-param-height": "پکسل وچ ٹائم لائن اُچائی۔ em تے ex وچ وی مقرر تھی سڳدی ہے",
+	"modern-timeline-param-bookmark": "ورقہ URL دے ذریعے ٹائم لائن نشانی جوڳی بݨاؤ",
+	"modern-timeline-param-background": "ٹائم لائن سلائیڈاں کیتے پچھوکڑ رنگ (CSS رنگ قدراں)",
+	"modern-timeline-param-scale-factor": "پہلی پیشکش تے سکرین چوڑائیاں وچ ٹائم لائن چوڑائی",
+	"modern-timeline-param-position": "ٹائم لائن نیویگیشن اُتے یا ہیٹھ ݙکھاؤ",
+	"modern-timeline-param-tick-width": "محور تے ٹکاں وچکار بہترین فاصلہ (پکسل وچ)",
+	"modern-timeline-param-start-slide": "ٹائم لائن لوڈ تھیوݨ تے ݙکھاوݨ کیتے پہلی سلائیڈ",
+	"modern-timeline-param-start-at-end": "چھیکڑی ٹائم لائن سلائیڈ نال شروع کرو",
+	"modern-timeline-param-transition-duration": "ملی سیکنڈ وچ سلائیڈ تبدیلی",
+	"modern-timeline-param-navigation-height": "% یا px وچ ٹائم لائن نیویگیشن حصے دی اُچائی",
+	"modern-timeline-param-template": "سانچے دا ناں جیندے نال سلائیڈ علاقہ ݙکھاوݨا ہے",
+	"modern-timeline-param-image-property": "ونکی Page دی سیمنٹک خاصیت۔ پرنٹ درخواست دے طور تے پُچھݨا چاہیدا ہے",
+	"modern-timeline-format-name": "جدید ٹائم لائن"
+}
